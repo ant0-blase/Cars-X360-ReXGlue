@@ -562,14 +562,33 @@ fi
 run "${build_command[@]}"
 
 BINARY_PATH="$BUILD_DIR/$TARGET_NAME"
-PLUGIN_PATH="$BUILD_DIR/librexgpu-xenos.so"
-RUNTIME_PATH="$SDK_PREFIX/lib/librexruntime.so"
+
+# ReXGlue 0.10 ships the runtime and Xenos backend as SDK libraries.
+# The Cars target only builds the native executable, so resolve the shared
+# runtime/plugin from the selected SDK and stage them beside the executable.
+find_sdk_library() {
+  local library_name="$1"
+  local candidate=""
+  for candidate in \
+    "$SDK_PREFIX/lib/$library_name" \
+    "$SDK_PREFIX/lib64/$library_name"; do
+    if [[ -f "$candidate" ]]; then
+      printf '%s\n' "$candidate"
+      return 0
+    fi
+  done
+  find "$SDK_PREFIX" -type f -name "$library_name" -print -quit 2>/dev/null
+}
+
+RUNTIME_PATH="$(find_sdk_library librexruntime.so || true)"
+PLUGIN_PATH="$(find_sdk_library librexgpu-xenos.so || true)"
 [[ -x "$BINARY_PATH" ]] || die "build completed without executable: $BINARY_PATH"
-[[ -f "$PLUGIN_PATH" ]] || die "build completed without Xenos plugin: $PLUGIN_PATH"
-if [[ ! -f "$RUNTIME_PATH" ]]; then
-  RUNTIME_PATH="$SDK_PREFIX/lib64/librexruntime.so"
-fi
-[[ -f "$RUNTIME_PATH" ]] || die "selected SDK has no librexruntime.so"
+[[ -n "$RUNTIME_PATH" && -f "$RUNTIME_PATH" ]] ||
+  die "selected SDK has no librexruntime.so: $SDK_PREFIX"
+[[ -n "$PLUGIN_PATH" && -f "$PLUGIN_PATH" ]] ||
+  die "selected SDK has no librexgpu-xenos.so: $SDK_PREFIX"
+info "ReXGlue runtime: $RUNTIME_PATH"
+info "Xenos plugin: $PLUGIN_PATH"
 
 mkdir -p -- "$STAGE_DIR"
 run install -m 0755 "$BINARY_PATH" "$STAGE_DIR/$TARGET_NAME"
