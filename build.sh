@@ -580,19 +580,34 @@ find_sdk_library() {
   find "$SDK_PREFIX" -type f -name "$library_name" -print -quit 2>/dev/null
 }
 
+case "$BUILD_KIND" in
+  debug)
+    GPU_PLUGIN_NAME="librexgpu-xenosd.so"
+    ;;
+  relwithdebinfo)
+    GPU_PLUGIN_NAME="librexgpu-xenosrd.so"
+    ;;
+  release)
+    GPU_PLUGIN_NAME="librexgpu-xenos.so"
+    ;;
+  *)
+    die "unsupported build kind while selecting Xenos plugin: $BUILD_KIND"
+    ;;
+esac
+
 RUNTIME_PATH="$(find_sdk_library librexruntime.so || true)"
-PLUGIN_PATH="$(find_sdk_library librexgpu-xenos.so || true)"
+PLUGIN_PATH="$(find_sdk_library "$GPU_PLUGIN_NAME" || true)"
 [[ -x "$BINARY_PATH" ]] || die "build completed without executable: $BINARY_PATH"
 [[ -n "$RUNTIME_PATH" && -f "$RUNTIME_PATH" ]] ||
   die "selected SDK has no librexruntime.so: $SDK_PREFIX"
 [[ -n "$PLUGIN_PATH" && -f "$PLUGIN_PATH" ]] ||
-  die "selected SDK has no librexgpu-xenos.so: $SDK_PREFIX"
+  die "selected SDK has no $GPU_PLUGIN_NAME for $BUILD_KIND: $SDK_PREFIX"
 info "ReXGlue runtime: $RUNTIME_PATH"
-info "Xenos plugin: $PLUGIN_PATH"
+info "Xenos plugin ($BUILD_KIND): $PLUGIN_PATH"
 
 mkdir -p -- "$STAGE_DIR"
 run install -m 0755 "$BINARY_PATH" "$STAGE_DIR/$TARGET_NAME"
-run install -m 0755 "$PLUGIN_PATH" "$STAGE_DIR/librexgpu-xenos.so"
+run install -m 0755 "$PLUGIN_PATH" "$STAGE_DIR/$GPU_PLUGIN_NAME"
 run install -m 0755 "$RUNTIME_PATH" "$STAGE_DIR/librexruntime.so"
 if [[ -L "$PROJECT_DIR/out/stage/current" || ! -e "$PROJECT_DIR/out/stage/current" ]]; then
   run ln -sfn "$PROJECT_PRESET" "$PROJECT_DIR/out/stage/current"
