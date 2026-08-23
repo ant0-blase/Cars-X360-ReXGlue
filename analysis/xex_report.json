@@ -1,0 +1,166 @@
+{
+  "file": "Default.xex",
+  "size_bytes": 6201344,
+  "sha256": "558372f9c68334cec6ed29a4416163eec896d5c7e6fe4cb93d2079a8f9cdd716",
+  "md5": "4848e67b8706ae6b0c5b991f521fe96c",
+  "xex": {
+    "magic": "XEX2",
+    "module_flags": "0x00000001",
+    "pe_data_offset": "0x00002000",
+    "reserved": "0x00000000",
+    "security_info_offset": "0x00000090",
+    "optional_header_count": 15,
+    "image_base": "0x82000000",
+    "entry_point": "0x8210D438",
+    "entry_rva": "0x0010D438",
+    "default_stack_size": "0x40000",
+    "original_pe_name": "CarsX360_release_ltcg.exe",
+    "file_format": {
+      "offset": "0x00000B70",
+      "info_size": "0x30",
+      "encryption_type": 1,
+      "compression_type": 1
+    },
+    "imports": {
+      "offset": "0x00001A64",
+      "total_size": "0x59C",
+      "string_table_size": 24,
+      "library_count": 2,
+      "libraries": [
+        "xam.xex",
+        "xboxkrnl.exe"
+      ]
+    },
+    "static_libraries": [
+      {
+        "name": "XAPILIB",
+        "metadata_hex": "000200000dc94000"
+      },
+      {
+        "name": "D3DX9",
+        "metadata_hex": "000200000dc94000"
+      },
+      {
+        "name": "XGRAPHC",
+        "metadata_hex": "000200000dc94000"
+      },
+      {
+        "name": "XBOXKRNL",
+        "metadata_hex": "000200000dc94000"
+      },
+      {
+        "name": "LIBCPMT",
+        "metadata_hex": "000200000dc94000"
+      },
+      {
+        "name": "XONLINE",
+        "metadata_hex": "000200000dc94000"
+      },
+      {
+        "name": "XMP",
+        "metadata_hex": "000200000dc94000"
+      },
+      {
+        "name": "D3D9LTCG",
+        "metadata_hex": "000200000dc94000"
+      },
+      {
+        "name": "XAUDLTCG",
+        "metadata_hex": "000200000dc94000"
+      },
+      {
+        "name": "X3DAUDL",
+        "metadata_hex": "000200000dc94000"
+      }
+    ],
+    "execution_info": {
+      "offset": "0x00000C7C",
+      "media_id": "0x5A9FC4C4",
+      "version": "0x00000001",
+      "base_version": "0x00000001",
+      "title_id": "0x545107EA",
+      "platform": 0,
+      "executable_type": 0,
+      "disc_number": 1,
+      "disc_count": 1,
+      "savegame_id": "0x00000000"
+    },
+    "optional_headers": [
+      {
+        "key": "0x000002FF",
+        "name": "resource_info",
+        "value": "0x00000B5C"
+      },
+      {
+        "key": "0x000003FF",
+        "name": "file_format_info",
+        "value": "0x00000B70"
+      },
+      {
+        "key": "0x00010100",
+        "name": "entry_point",
+        "value": "0x8210D438"
+      },
+      {
+        "key": "0x00010201",
+        "name": "image_base",
+        "value": "0x82000000"
+      },
+      {
+        "key": "0x000103FF",
+        "name": "import_libraries",
+        "value": "0x00001A64"
+      },
+      {
+        "key": "0x00018002",
+        "name": "checksum_timestamp",
+        "value": "0x00000BA0"
+      },
+      {
+        "key": "0x000183FF",
+        "name": "original_pe_name",
+        "value": "0x00000BA8"
+      },
+      {
+        "key": "0x000200FF",
+        "name": "static_libraries",
+        "value": "0x00000BC8"
+      },
+      {
+        "key": "0x00020104",
+        "name": "tls_info",
+        "value": "0x00000C6C"
+      },
+      {
+        "key": "0x00020200",
+        "name": "default_stack_size",
+        "value": "0x00040000"
+      },
+      {
+        "key": "0x00030000",
+        "name": "default_filesystem_cache_size",
+        "value": "0x00000400"
+      },
+      {
+        "key": "0x00040006",
+        "name": "execution_info",
+        "value": "0x00000C7C"
+      },
+      {
+        "key": "0x00040310",
+        "name": "game_ratings",
+        "value": "0x00000C94"
+      },
+      {
+        "key": "0x00040404",
+        "name": "lan_key",
+        "value": "0x00000CD4"
+      },
+      {
+        "key": "0x000405FF",
+        "name": "xbox360_logo",
+        "value": "0x00000CE4"
+      }
+    ]
+  }
+}
