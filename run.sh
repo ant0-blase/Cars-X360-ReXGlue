@@ -249,8 +249,11 @@ LATEST_LOG="$ROOT_DIR/logs/latest.log"
 declare -a RUNTIME_ARGS=(
   "--game_data_root=$GAME_ROOT"
   "--gpu_plugin=xenos"
-  "--render_target_path_vulkan=fsi"
-  "--readback_resolve=full"
+  "--render_target_path_vulkan=fbo" 
+  "--readback_resolve=none"
+  "--readback_memexport=false"
+  "--occlusion_query_enable=false"
+  "--execute_unclipped_draw_vs_on_cpu=true"
   "--input_backend=sdl"
   "--log_file=$LOG_FILE"
 )
